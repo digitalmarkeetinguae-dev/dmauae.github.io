@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Strategy Call | DMA / UAE — Digital Marketing Agency UAE</title>
+  <title>Free Strategy Call | DMA / UAE</title>
   <!-- Google Tag Manager (Yahan apna GTM Head Code paste karein) -->
   <style>
     :root {
@@ -23,7 +23,6 @@
       --badge-border: rgba(2, 132, 199, 0.3);
       --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
     }
-
     body.dark-theme {
       --bg: #06080f;
       --bg-gradient: radial-gradient(circle at top right, #111b36, #06080f 60%);
@@ -41,7 +40,6 @@
       --badge-border: rgba(0, 240, 255, 0.3);
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -53,218 +51,85 @@
       min-height: 100vh;
       transition: background 0.3s ease, color 0.3s ease;
     }
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 24px 20px 60px;
-    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 24px 20px 60px; }
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 0 36px;
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0 36px; border-bottom: 1px solid var(--border);
+      gap: 12px; flex-wrap: wrap;
     }
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; }
     .logo span { color: var(--accent); }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
     .theme-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
     }
     .theme-btn:hover { border-color: var(--accent); }
     .badge {
-      font-size: 0.75rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--badge-bg);
-      border: 1px solid var(--badge-border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-bottom: 16px;
-      font-weight: 700;
+      font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--accent); background: var(--badge-bg); border: 1px solid var(--badge-border);
+      padding: 6px 12px; border-radius: 999px; display: inline-block;
+      margin-bottom: 16px; font-weight: 700;
     }
     .grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
-      align-items: start;
-      margin-top: 42px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px; align-items: start; margin-top: 42px;
     }
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-    h1 {
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      line-height: 1.15;
-      margin-bottom: 18px;
-      font-weight: 800;
-    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.15; margin-bottom: 18px; font-weight: 800; }
     h1 span {
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .lead {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 24px;
-    }
-    .cta-group {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
-    }
+    .lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+    .cta-group { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; }
     .btn-primary, .btn-secondary {
-      padding: 13px 24px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      letter-spacing: 0.4px;
-      transition: all 0.2s;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      padding: 13px 24px; border-radius: 10px; font-weight: 800; font-size: 0.95rem;
+      cursor: pointer; letter-spacing: 0.4px; transition: all 0.2s;
     }
     .btn-primary {
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: var(--btn-text);
-      border: none;
+      color: var(--btn-text); border: none;
     }
     .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--accent);
-    }
-    .btn-secondary:hover {
-      background: var(--badge-bg);
-      transform: translateY(-1px);
-    }
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 30px;
-    }
-    @media (max-width: 520px) {
-      .pillars { grid-template-columns: 1fr; }
-    }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--accent); }
+    .btn-secondary:hover { background: var(--badge-bg); transform: translateY(-1px); }
+    .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 30px; }
+    @media (max-width: 520px) { .pillars { grid-template-columns: 1fr; } }
     .pillar {
-      background: var(--pillar-bg);
-      border: 1px solid var(--border);
-      padding: 14px 16px;
-      border-radius: 12px;
-      transition: background 0.3s, border-color 0.3s;
+      background: var(--pillar-bg); border: 1px solid var(--border);
+      padding: 14px 16px; border-radius: 12px;
     }
-    .pillar strong {
-      display: block;
-      color: var(--accent);
-      font-size: 0.9rem;
-      margin-bottom: 4px;
-    }
-    .pillar span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .pillar strong { display: block; color: var(--accent); font-size: 0.9rem; margin-bottom: 4px; }
+    .pillar span { font-size: 0.85rem; color: var(--muted); }
     .founder-note {
-      font-size: 0.9rem;
-      color: var(--muted);
-      border-left: 3px solid var(--accent);
-      padding-left: 14px;
+      font-size: 0.9rem; color: var(--muted);
+      border-left: 3px solid var(--accent); padding-left: 14px;
     }
     .form-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 30px 26px;
-      box-shadow: var(--shadow);
-      transition: background 0.3s, border-color 0.3s;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 30px 26px; box-shadow: var(--shadow);
     }
-    .form-card h2 {
-      font-size: 1.4rem;
-      margin-bottom: 6px;
-    }
-    .form-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
+    .form-card h2 { font-size: 1.4rem; margin-bottom: 6px; }
+    .form-card > p { font-size: 0.9rem; color: var(--muted); margin-bottom: 22px; }
     .field { margin-bottom: 16px; }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      margin-bottom: 6px;
-      color: var(--label-text);
-      font-weight: 600;
-    }
+    label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--label-text); font-weight: 600; }
     input, select, textarea {
-      width: 100%;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s, background 0.3s;
+      width: 100%; background: var(--input-bg); border: 1px solid var(--border);
+      color: var(--text); padding: 12px 14px; border-radius: 10px;
+      font-size: 0.95rem; outline: none; font-family: inherit;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     button.submit-btn {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 10px;
+      width: 100%; padding: 15px; border: none; border-radius: 10px;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: var(--btn-text);
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      letter-spacing: 0.5px;
-      margin-top: 8px;
-      transition: opacity 0.2s, transform 0.2s;
-      display: block;
+      color: var(--btn-text); font-weight: 800; font-size: 1rem;
+      cursor: pointer; letter-spacing: 0.5px; margin-top: 8px;
     }
-    button.submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .privacy {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 12px;
-    }
-    a.back-link {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+    button.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .privacy { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 12px; }
+    a.back-link { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
     a.back-link:hover { color: var(--accent); }
   </style>
 </head>
@@ -275,24 +140,28 @@
     <header>
       <div class="logo">DMA <span>/ UAE</span></div>
       <div class="header-actions">
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙 Dark Mode</button>
+        <button type="button" class="theme-btn" id="themeToggle">🌙 Dark Mode</button>
         <a href="index.html" class="back-link">← Main Site</a>
       </div>
     </header>
 
     <div class="grid">
+      <!-- LEFT: Content -->
       <div>
-        <div class="badge">DIGITAL MARKETING AGENCY UAE · NEXT-GEN GROWTH</div>
+        <div class="badge">Digital Marketing Agency UAE · Next-Gen Growth</div>
         <h1>We make your brand <span>orbit higher.</span></h1>
         <p class="lead">
-          SEO, social media, paid ads, branding and 3D motion — one agency, one growth system. Book your free 1-on-1 strategy session or send a quick enquiry today.
+          SEO, social media, paid ads, branding and 3D motion — one agency, one growth system.
+          Book your free 1-on-1 strategy session or send a quick enquiry today.
         </p>
 
+        <!-- Buttons -->
         <div class="cta-group">
           <button type="button" class="btn-primary" id="bookNowBtn">BOOK NOW ↗</button>
           <button type="button" class="btn-secondary" id="enquireBtn">ENQUIRE NOW</button>
         </div>
 
+        <!-- Services -->
         <div class="pillars">
           <div class="pillar">
             <strong>01 / SEO & Search</strong>
@@ -317,11 +186,13 @@
         </p>
       </div>
 
+      <!-- RIGHT: Form -->
       <div class="form-card" id="leadFormSection">
         <h2 id="formHeading">Book a Free Strategy Call ↗</h2>
         <p id="formSubtext">Fill in your details below and we will map out a custom growth plan for your business.</p>
 
-        <form id="dmaLeadForm" action="thank-you.html" method="GET">
+        <!-- Formspree ID aur _next URL apne hisaab se badlein -->
+        <form id="dmaLeadForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
           <div class="field">
             <label for="fullName">Full Name *</label>
             <input type="text" id="fullName" name="name" placeholder="e.g. Ahmed Al Mansoori" required />
@@ -334,3 +205,98 @@
 
           <div class="field">
             <label for="phone">WhatsApp / Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+971 50 000 0000" required />
+          </div>
+
+          <div class="field">
+            <label for="service">Select Service *</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Choose a service...</option>
+              <option value="SEO & Organic Search">SEO & Organic Search</option>
+              <option value="Paid Ads (Google / Meta / TikTok)">Paid Ads (Google / Meta / TikTok)</option>
+              <option value="Social Media Management">Social Media Management</option>
+              <option value="Branding & Identity">Branding & Identity</option>
+              <option value="3D Animation & Motion">3D Animation & Motion</option>
+              <option value="Full Growth System (All Services)">Full Growth System (All Services)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="goal">Your Website or Monthly Goal</label>
+            <textarea id="goal" name="goal" rows="2" placeholder="Tell us briefly about your brand or target..."></textarea>
+          </div>
+
+          <!-- Hidden fields -->
+          <input type="hidden" id="action_type" name="action_type" value="Book Now" />
+          <input type="hidden" id="utm_source" name="utm_source" />
+          <input type="hidden" id="utm_medium" name="utm_medium" />
+          <input type="hidden" id="utm_campaign" name="utm_campaign" />
+          <!-- Form submit hone ke baad yahan redirect hoga (live URL daalein) -->
+          <input type="hidden" name="_next" value="https://USERNAME.github.io/REPOSITORY-NAME/thankyou.html" />
+
+          <button type="submit" class="submit-btn" id="submitBtn">SUBMIT & BOOK FREE CALL ↗</button>
+          <p class="privacy">100% free consultation · Zero obligation · Response within 24 hrs</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dark / Light theme
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('dma_theme') === 'dark') {
+      document.body.classList.add('dark-theme');
+      themeToggle.textContent = '☀️ Light Mode';
+    }
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-theme');
+      const isDark = document.body.classList.contains('dark-theme');
+      themeToggle.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      localStorage.setItem('dma_theme', isDark ? 'dark' : 'light');
+    });
+
+    // Book Now / Enquire Now buttons
+    const formSection = document.getElementById('leadFormSection');
+    const formHeading = document.getElementById('formHeading');
+    const formSubtext = document.getElementById('formSubtext');
+    const submitBtn = document.getElementById('submitBtn');
+    const actionTypeInput = document.getElementById('action_type');
+    const nameInput = document.getElementById('fullName');
+
+    function activateFormMode(mode) {
+      actionTypeInput.value = mode;
+      if (mode === 'Enquire Now') {
+        formHeading.textContent = 'Send a Quick Enquiry ↗';
+        formSubtext.textContent = 'Have a question about pricing or services? Drop your details below.';
+        submitBtn.textContent = 'SUBMIT ENQUIRY ↗';
+      } else {
+        formHeading.textContent = 'Book a Free Strategy Call ↗';
+        formSubtext.textContent = 'Fill in your details below and we will map out a custom growth plan.';
+        submitBtn.textContent = 'SUBMIT & BOOK FREE CALL ↗';
+      }
+      formSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => nameInput.focus(), 450);
+    }
+    document.getElementById('bookNowBtn').addEventListener('click', () => activateFormMode('Book Now'));
+    document.getElementById('enquireBtn').addEventListener('click', () => activateFormMode('Enquire Now'));
+
+    // UTM values
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('utm_source').value = params.get('utm_source') || 'direct';
+    document.getElementById('utm_medium').value = params.get('utm_medium') || 'none';
+    document.getElementById('utm_campaign').value = params.get('utm_campaign') || 'none';
+
+    // Form submit: data Formspree par jayega, phir thank-you page par redirect hoga
+    document.getElementById('dmaLeadForm').addEventListener('submit', function () {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SUBMITTING...';
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'dma_lead_submit',
+        action_type: actionTypeInput.value,
+        service_selected: document.getElementById('service').value
+      });
+    });
+  </script>
+</body>
+</html>
