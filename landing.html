@@ -288,7 +288,6 @@
           SEO, social media, paid ads, branding and 3D motion — one agency, one growth system. Book your free 1-on-1 strategy session or send a quick enquiry today.
         </p>
 
-        <!-- 2 Hero Buttons: Book Now & Enquire Now -->
         <div class="cta-group">
           <button type="button" class="btn-primary" id="bookNowBtn">BOOK NOW ↗</button>
           <button type="button" class="btn-secondary" id="enquireBtn">ENQUIRE NOW</button>
@@ -334,78 +333,4 @@
           </div>
 
           <div class="field">
-Use code with caution.
-WhatsApp / Phone Number *
-Select Service *
-Choose a service...
-SEO & Organic Search
-Paid Ads (Google / Meta / TikTok)
-Social Media Management
-Branding & Identity
-3D Animation & Motion
-Full Growth System (All Services)
-
-Your Website or Monthly Goal
-SUBMIT & BOOK FREE CALL ↗
-100% free consultation · Zero obligation · Response within 24 hrs
-// Light Theme by Default + Dark Theme Toggle
-const themeToggle = document.getElementById('themeToggle');
-const savedTheme = localStorage.getItem('dma_theme');
-if (savedTheme === 'dark') {
-document.body.classList.add('dark-theme');
-themeToggle.textContent = '☀️ Light Mode';
-}
-themeToggle.addEventListener('click', () => {
-document.body.classList.toggle('dark-theme');
-const isDark = document.body.classList.contains('dark-theme');
-themeToggle.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
-localStorage.setItem('dma_theme', isDark ? 'dark' : 'light');
-});
-// 2 Hero Buttons Logic (Book Now & Enquire Now)
-const formSection = document.getElementById('leadFormSection');
-const formHeading = document.getElementById('formHeading');
-const formSubtext = document.getElementById('formSubtext');
-const submitBtn = document.getElementById('submitBtn');
-const actionTypeInput = document.getElementById('action_type');
-const nameInput = document.getElementById('fullName');
-function activateFormMode(mode) {
-window.dataLayer = window.dataLayer || [];
-window.dataLayer.push({
-event: 'dma_cta_click',
-button_name: mode
-});
-actionTypeInput.value = mode;
-if (mode === 'Enquire Now') {
-formHeading.textContent = 'Send a Quick Enquiry ↗';
-formSubtext.textContent = 'Have a question about pricing or services? Drop your details below.';
-submitBtn.textContent = 'SUBMIT ENQUIRY ↗';
-} else {
-formHeading.textContent = 'Book a Free Strategy Call ↗';
-formSubtext.textContent = 'Fill in your details below and we will map out a custom growth plan.';
-submitBtn.textContent = 'SUBMIT & BOOK FREE CALL ↗';
-}
-formSection.scrollIntoView({ behavior: 'smooth' });
-setTimeout(() => nameInput.focus(), 450);
-}
-document.getElementById('bookNowBtn').addEventListener('click', () => activateFormMode('Book Now'));
-document.getElementById('enquireBtn').addEventListener('click', () => activateFormMode('Enquire Now'));
-// UTM Parameters Capture
-const params = new URLSearchParams(window.location.search);
-document.getElementById('utm_source').value = params.get('utm_source') || 'direct';
-document.getElementById('utm_medium').value = params.get('utm_medium') || 'none';
-document.getElementById('utm_campaign').value = params.get('utm_campaign') || 'none';
-// Form Submit & Redirect to Thank You Page
-document.getElementById('dmaLeadForm').addEventListener('submit', function (e) {
-e.preventDefault();
-submitBtn.disabled = true;
-submitBtn.textContent = 'SUBMITTING...';
-window.dataLayer = window.dataLayer || [];
-window.dataLayer.push({
-event: 'dma_lead_submit',
-action_type: actionTypeInput.value,
-service_selected: document.getElementById('service').value
-});
-setTimeout(function () {
-window.location.href = 'thank-you.html';
-}, 500);
-});
+            <label for="phone">WhatsApp / Phone Number *</label>
