@@ -277,12 +277,17 @@
     document.getElementById('bookNowBtn').addEventListener('click', () => activateFormMode('Book Now'));
     document.getElementById('enquireBtn').addEventListener('click', () => activateFormMode('Enquire Now'));
 
-    // UTM values (URL se)
-    const params = new URLSearchParams(window.location.search);
-    document.getElementById('utm_source').value = params.get('utm_source') || 'direct';
-    document.getElementById('utm_medium').value = params.get('utm_medium') || 'none';
-    document.getElementById('utm_campaign').value = params.get('utm_campaign') || 'none';
-
+        // URL aur browser ki details
+    const qs = new URLSearchParams(window.location.search);
+    document.getElementById('utm_source').value = qs.get('utm_source') || 'direct';
+    document.getElementById('utm_medium').value = qs.get('utm_medium') || 'none';
+    document.getElementById('utm_campaign').value = qs.get('utm_campaign') || 'none';
+    document.getElementById('utm_content').value = qs.get('utm_content') || '';
+    document.getElementById('utm_term').value = qs.get('utm_term') || '';
+    document.getElementById('gclid').value = qs.get('gclid') || '';
+    document.getElementById('landing_page').value = window.location.href;
+    document.getElementById('referrer').value = document.referrer || 'direct';
+    document.getElementById('device').value = window.innerWidth < 768 ? 'mobile' : 'desktop';
     // Submit: data Google Sheet mein bhejo, phir thank-you page par jao
     form.addEventListener('submit', function (e) {
       e.preventDefault();
