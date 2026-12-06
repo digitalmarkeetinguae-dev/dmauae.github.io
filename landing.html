@@ -294,8 +294,7 @@
       fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
         .catch(function () { /* error ho to bhi thank-you page par jayein */ })
         .finally(function () {
-          window.location.href = 'thankyou.html';
-        });
+        window.location.href = new URL('thank-you.html', window.location.href).href;
     });
 
     // Back button par button dobara enable ho
