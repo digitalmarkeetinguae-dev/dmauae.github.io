@@ -70,16 +70,16 @@
     h1 { font-size: 2rem; margin-bottom: 12px; }
     p { color: var(--muted); font-size: 1rem; line-height: 1.6; margin-bottom: 28px; }
     .action-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn-whatsapp, .btn-website {
+    .btn {
       padding: 14px 24px; border-radius: 10px; font-weight: 800; font-size: 0.95rem;
       text-decoration: none; letter-spacing: 0.4px; display: inline-flex;
       align-items: center; justify-content: center; gap: 8px;
       transition: transform 0.2s, opacity 0.2s; min-width: 190px;
     }
+    .btn:hover { opacity: 0.92; transform: translateY(-2px); }
     .btn-whatsapp { background: #25D366; color: #04130a; }
-    .btn-whatsapp:hover { opacity: 0.92; transform: translateY(-2px); }
     .btn-website { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: var(--btn-text); }
-    .btn-website:hover { opacity: 0.92; transform: translateY(-2px); }
+    .btn-home { background: var(--card); color: var(--text); border: 1px solid var(--accent); }
     .brand { margin-top: 30px; font-size: 0.85rem; color: var(--muted); }
   </style>
 </head>
@@ -99,11 +99,11 @@
     </p>
 
     <div class="action-buttons">
-      <!-- Apna WhatsApp number likhein: country code + number, bina + aur bina zero ke. Example: 971501234567 -->
+      <!-- Apna WhatsApp number: country code + number, bina + aur bina zero ke. Example: 971501234567 -->
       <a href="https://wa.me/971500000000" target="_blank" rel="noopener noreferrer"
-         class="btn-whatsapp" id="whatsappBtn">💬 CHAT ON WHATSAPP</a>
-
-      <a href="index.html" class="btn-website" id="visitWebsiteBtn">🌐 VISIT WEBSITE ↗</a>
+         class="btn btn-whatsapp" id="whatsappBtn">💬 CHAT ON WHATSAPP</a>
+      <a href="index.html" class="btn btn-website" id="visitWebsiteBtn">🌐 VISIT WEBSITE ↗</a>
+      <a href="landing.html" class="btn btn-home" id="backHomeBtn">← BACK TO HOME</a>
     </div>
 
     <div class="brand">DMA / UAE · Next-Gen Growth System</div>
@@ -124,13 +124,13 @@
     });
 
     // GTM / GA4 click tracking
-    document.getElementById('whatsappBtn').addEventListener('click', () => {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'dma_whatsapp_click', page_location: 'thank_you_page' });
-    });
-    document.getElementById('visitWebsiteBtn').addEventListener('click', () => {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'dma_visit_website_click', page_location: 'thank_you_page' });
+    [['whatsappBtn', 'dma_whatsapp_click'],
+     ['visitWebsiteBtn', 'dma_visit_website_click'],
+     ['backHomeBtn', 'dma_back_home_click']].forEach(function (item) {
+      document.getElementById(item[0]).addEventListener('click', function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: item[1], page_location: 'thank_you_page' });
+      });
     });
   </script>
 </body>

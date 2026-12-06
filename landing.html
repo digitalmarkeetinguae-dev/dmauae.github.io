@@ -88,19 +88,13 @@
       padding: 13px 24px; border-radius: 10px; font-weight: 800; font-size: 0.95rem;
       cursor: pointer; letter-spacing: 0.4px; transition: all 0.2s;
     }
-    .btn-primary {
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: var(--btn-text); border: none;
-    }
+    .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: var(--btn-text); border: none; }
     .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
     .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--accent); }
     .btn-secondary:hover { background: var(--badge-bg); transform: translateY(-1px); }
     .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 30px; }
     @media (max-width: 520px) { .pillars { grid-template-columns: 1fr; } }
-    .pillar {
-      background: var(--pillar-bg); border: 1px solid var(--border);
-      padding: 14px 16px; border-radius: 12px;
-    }
+    .pillar { background: var(--pillar-bg); border: 1px solid var(--border); padding: 14px 16px; border-radius: 12px; }
     .pillar strong { display: block; color: var(--accent); font-size: 0.9rem; margin-bottom: 4px; }
     .pillar span { font-size: 0.85rem; color: var(--muted); }
     .founder-note {
@@ -155,13 +149,11 @@
           Book your free 1-on-1 strategy session or send a quick enquiry today.
         </p>
 
-        <!-- Buttons -->
         <div class="cta-group">
           <button type="button" class="btn-primary" id="bookNowBtn">BOOK NOW ↗</button>
           <button type="button" class="btn-secondary" id="enquireBtn">ENQUIRE NOW</button>
         </div>
 
-        <!-- Services -->
         <div class="pillars">
           <div class="pillar">
             <strong>01 / SEO & Search</strong>
@@ -191,8 +183,7 @@
         <h2 id="formHeading">Book a Free Strategy Call ↗</h2>
         <p id="formSubtext">Fill in your details below and we will map out a custom growth plan for your business.</p>
 
-        <!-- Formspree ID aur _next URL apne hisaab se badlein -->
-        <form id="dmaLeadForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <form id="dmaLeadForm">
           <div class="field">
             <label for="fullName">Full Name *</label>
             <input type="text" id="fullName" name="name" placeholder="e.g. Ahmed Al Mansoori" required />
@@ -226,13 +217,10 @@
             <textarea id="goal" name="goal" rows="2" placeholder="Tell us briefly about your brand or target..."></textarea>
           </div>
 
-          <!-- Hidden fields -->
           <input type="hidden" id="action_type" name="action_type" value="Book Now" />
           <input type="hidden" id="utm_source" name="utm_source" />
           <input type="hidden" id="utm_medium" name="utm_medium" />
           <input type="hidden" id="utm_campaign" name="utm_campaign" />
-          <!-- Form submit hone ke baad yahan redirect hoga (live URL daalein) -->
-          <input type="hidden" name="_next" value="https://USERNAME.github.io/REPOSITORY-NAME/thankyou.html" />
 
           <button type="submit" class="submit-btn" id="submitBtn">SUBMIT & BOOK FREE CALL ↗</button>
           <p class="privacy">100% free consultation · Zero obligation · Response within 24 hrs</p>
@@ -242,6 +230,9 @@
   </div>
 
   <script>
+    // ⬇️ Yahan Apps Script ka Web app URL paste karein
+    const SCRIPT_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+
     // Dark / Light theme
     const themeToggle = document.getElementById('themeToggle');
     if (localStorage.getItem('dma_theme') === 'dark') {
@@ -255,7 +246,8 @@
       localStorage.setItem('dma_theme', isDark ? 'dark' : 'light');
     });
 
-    // Book Now / Enquire Now buttons
+    // Book Now / Enquire Now
+    const form = document.getElementById('dmaLeadForm');
     const formSection = document.getElementById('leadFormSection');
     const formHeading = document.getElementById('formHeading');
     const formSubtext = document.getElementById('formSubtext');
@@ -280,22 +272,38 @@
     document.getElementById('bookNowBtn').addEventListener('click', () => activateFormMode('Book Now'));
     document.getElementById('enquireBtn').addEventListener('click', () => activateFormMode('Enquire Now'));
 
-    // UTM values
+    // UTM values (URL se)
     const params = new URLSearchParams(window.location.search);
     document.getElementById('utm_source').value = params.get('utm_source') || 'direct';
     document.getElementById('utm_medium').value = params.get('utm_medium') || 'none';
     document.getElementById('utm_campaign').value = params.get('utm_campaign') || 'none';
 
-    // Form submit: data Formspree par jayega, phir thank-you page par redirect hoga
-    document.getElementById('dmaLeadForm').addEventListener('submit', function () {
+    // Submit: data Google Sheet mein bhejo, phir thankyou.html par jao
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
       submitBtn.disabled = true;
       submitBtn.textContent = 'SUBMITTING...';
+
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: 'dma_lead_submit',
         action_type: actionTypeInput.value,
         service_selected: document.getElementById('service').value
       });
+
+      fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+        .catch(function () { /* error ho to bhi thank-you page par jayein */ })
+        .finally(function () {
+          window.location.href = 'thankyou.html';
+        });
+    });
+
+    // Back button par button dobara enable ho
+    window.addEventListener('pageshow', function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = actionTypeInput.value === 'Enquire Now'
+        ? 'SUBMIT ENQUIRY ↗'
+        : 'SUBMIT & BOOK FREE CALL ↗';
     });
   </script>
 </body>
