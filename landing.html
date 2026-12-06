@@ -80,7 +80,9 @@
     h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.15; margin-bottom: 18px; font-weight: 800; }
     h1 span {
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
     .cta-group { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; }
@@ -140,7 +142,6 @@
     </header>
 
     <div class="grid">
-      <!-- LEFT: Content -->
       <div>
         <div class="badge">Digital Marketing Agency UAE · Next-Gen Growth</div>
         <h1>We make your brand <span>orbit higher.</span></h1>
@@ -178,7 +179,6 @@
         </p>
       </div>
 
-      <!-- RIGHT: Form -->
       <div class="form-card" id="leadFormSection">
         <h2 id="formHeading">Book a Free Strategy Call ↗</h2>
         <p id="formSubtext">Fill in your details below and we will map out a custom growth plan for your business.</p>
@@ -230,8 +230,8 @@
   </div>
 
   <script>
-    // ⬇️ Yahan Apps Script ka Web app URL paste karein
-    const SCRIPT_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+    // Apps Script Web app URL (Google Sheet mein data yahin jata hai)
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxf59m27HkRMudc0s6eSjTaD4CGnfD0VnvezyHIVA6W9RneK_j_CJ9LfiDtFif3mofI-A/exec';
 
     // Dark / Light theme
     const themeToggle = document.getElementById('themeToggle');
@@ -278,7 +278,7 @@
     document.getElementById('utm_medium').value = params.get('utm_medium') || 'none';
     document.getElementById('utm_campaign').value = params.get('utm_campaign') || 'none';
 
-    // Submit: data Google Sheet mein bhejo, phir thankyou.html par jao
+    // Submit: data Google Sheet mein bhejo, phir thank-you page par jao
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       submitBtn.disabled = true;
@@ -292,9 +292,10 @@
       });
 
       fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
-        .catch(function () { /* error ho to bhi thank-you page par jayein */ })
+        .catch(function () { /* error ho to bhi redirect ho */ })
         .finally(function () {
-        window.location.href = new URL('thank-you.html', window.location.href).href;
+          window.location.href = new URL('thank-you.html', window.location.href).href;
+        });
     });
 
     // Back button par button dobara enable ho
